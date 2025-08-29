@@ -1,0 +1,18 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/api/poa/[id]/mock-agent-ack/route": "/api/poa/[id]/mock-agent-ack",
+  "/api/poa/[id]/mock-principal-sign/route": "/api/poa/[id]/mock-principal-sign",
+  "/api/poa/[id]/revoke/route": "/api/poa/[id]/revoke",
+  "/api/poa/[id]/route": "/api/poa/[id]",
+  "/api/poa/route": "/api/poa",
+  "/api/revoke/[token]/route": "/api/revoke/[token]",
+  "/api/verify/[token]/route": "/api/verify/[token]",
+  "/page": "/",
+  "/poa/[id]/success/page": "/poa/[id]/success",
+  "/poa/[id]/sign/page": "/poa/[id]/sign",
+  "/poa/acknowledge/page": "/poa/acknowledge",
+  "/poa/new/page": "/poa/new",
+  "/verify/[token]/page": "/verify/[token]",
+  "/revoke/[token]/page": "/revoke/[token]",
+  "/verify/page": "/verify"
+}

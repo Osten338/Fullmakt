@@ -1,0 +1,18 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/poa/[id]/mock-agent-ack/route": "app/api/poa/[id]/mock-agent-ack/route.js",
+  "/api/poa/[id]/mock-principal-sign/route": "app/api/poa/[id]/mock-principal-sign/route.js",
+  "/api/poa/[id]/revoke/route": "app/api/poa/[id]/revoke/route.js",
+  "/api/poa/[id]/route": "app/api/poa/[id]/route.js",
+  "/api/poa/route": "app/api/poa/route.js",
+  "/api/revoke/[token]/route": "app/api/revoke/[token]/route.js",
+  "/api/verify/[token]/route": "app/api/verify/[token]/route.js",
+  "/page": "app/page.js",
+  "/poa/[id]/success/page": "app/poa/[id]/success/page.js",
+  "/poa/[id]/sign/page": "app/poa/[id]/sign/page.js",
+  "/poa/acknowledge/page": "app/poa/acknowledge/page.js",
+  "/poa/new/page": "app/poa/new/page.js",
+  "/verify/[token]/page": "app/verify/[token]/page.js",
+  "/revoke/[token]/page": "app/revoke/[token]/page.js",
+  "/verify/page": "app/verify/page.js"
+}

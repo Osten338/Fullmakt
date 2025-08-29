@@ -1,0 +1,98 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  role      UserRole @default(PRINCIPAL)
+  createdAt DateTime @default(now()) @map("created_at")
+  
+  // Relations
+  createdPoAs POA[] @relation("PrincipalPOAs")
+  
+  @@map("users")
+}
+
+model POA {
+  id                    String    @id @default(cuid())
+  principalUserId       String    @map("principal_user_id")
+  principalPersonnummer String    @map("principal_personnummer")
+  agentPersonnummer     String    @map("agent_personnummer")
+  agentFullName         String    @map("agent_full_name")
+  scopeJson             Json      @map("scope_json")
+  validFrom             DateTime  @map("valid_from")
+  validTo               DateTime? @map("valid_to")
+  status                POAStatus @default(DRAFT)
+  docHash               String?   @map("doc_hash")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+  
+  // Relations
+  principalUser User         @relation("PrincipalPOAs", fields: [principalUserId], references: [id])
+  events        POAEvent[]
+  tokens        POAToken[]
+  
+  @@map("poa")
+}
+
+model POAEvent {
+  id        String    @id @default(cuid())
+  poaId     String    @map("poa_id")
+  type      EventType
+  meta      Json?
+  createdAt DateTime  @default(now()) @map("created_at")
+  
+  // Relations
+  poa POA @relation(fields: [poaId], references: [id])
+  
+  @@map("poa_events")
+}
+
+model POAToken {
+  id        String     @id @default(cuid())
+  poaId     String     @map("poa_id")
+  type      TokenType
+  token     String     @unique
+  createdAt DateTime   @default(now()) @map("created_at")
+  
+  // Relations
+  poa POA @relation(fields: [poaId], references: [id])
+  
+  @@map("poa_tokens")
+}
+
+enum UserRole {
+  PRINCIPAL
+  AGENT
+  ADMIN
+}
+
+enum POAStatus {
+  DRAFT
+  ACTIVE
+  REVOKED
+  EXPIRED
+}
+
+enum EventType {
+  CREATED_DRAFT
+  PRINCIPAL_BANKID_SIGNED_MOCK
+  AGENT_ACK_MOCK
+  ACTIVATED
+  REVOKED
+  EXPIRED
+}
+
+enum TokenType {
+  VERIFY
+  REVOKE
+}
